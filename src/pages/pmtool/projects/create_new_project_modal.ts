@@ -86,9 +86,22 @@ export class CreateNewProjectModal {
     await this.prioritySelect.selectOption(priorityValue);
     return this;
   }
-  async fillStartDate(startDate: string) {
+  /*   async fillStartDate(startDate: string) {
     await this.startDateInput.fill(startDate);
   }
+  async fillDescription(description: string) {
+    const iframe = this.page.frameLocator(this.descriptionFrame);
+    await iframe.locator("body").fill(description);
+    return this;
+  } */
+  async fillStartDate(startDate: string) {
+    // ? Pro vyplnění tohoto pole potřebujeme použít speciální sekvenci kroků, jinak by se nám datum správně nepropsalo (zobrazuje se okno kalendáře, které vždy má prioritu, pomocí Escape ho zavřeme)
+    await this.startDateInput.click();
+    await this.startDateInput.press("Escape");
+    await this.startDateInput.pressSequentially(startDate);
+    return this;
+  }
+
   async fillDescription(description: string) {
     const iframe = this.page.frameLocator(this.descriptionFrame);
     await iframe.locator("body").fill(description);
@@ -121,5 +134,13 @@ export class CreateNewProjectModal {
   async clickClose() {
     await this.closeButton.click();
     return new ProjectsPage(this.page);
+  }
+  async selectStatusByLabel(statusLabel: string) {
+    await this.statusSelect.selectOption({ label: statusLabel });
+    return this;
+  }
+  async selectPriorityByLabel(priorityLabel: string) {
+    await this.prioritySelect.selectOption({ label: priorityLabel });
+    return this;
   }
 }
