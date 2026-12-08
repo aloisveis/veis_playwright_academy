@@ -1,5 +1,5 @@
 import { Locator, Page } from "@playwright/test";
-import { LoginPage } from "./login_page.ts";
+import { LoginPage } from "./tegb_login_page.ts";
 
 export class DashboardPage {
   private readonly page: Page;
